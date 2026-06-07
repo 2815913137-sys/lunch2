@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>午饭搭子飞书小程序原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="午饭搭子飞书小程序原型">
+      <section class="phone">
+        <header class="topbar">
+          <div>
+            <p class="kicker">飞书小程序</p>
+            <h1>午饭搭子</h1>
+          </div>
+          <div class="status-pill" id="stateLabel">未选择</div>
+        </header>
+
+        <section class="screen active" id="homeScreen" aria-label="首页">
+          <div class="hero-panel">
+            <div>
+              <p class="section-label">今日午餐</p>
+              <h2>先定口味，再找合拍的人。</h2>
+            </div>
+            <div class="lunch-visual" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="choice-group">
+            <p class="group-title">今天怎么吃</p>
+            <div class="segmented" role="group" aria-label="午餐意愿">
+              <button class="selected" data-choice="mode" data-value="想找搭子吃饭">想找搭子吃饭</button>
+              <button data-choice="mode" data-value="自己吃/暂不匹配">自己吃/暂不匹配</button>
+            </div>
+          </div>
+
+          <div class="choice-group">
+            <p class="group-title">想吃什么</p>
+            <div class="chips" id="foodChoices">
+              <button class="selected" data-choice="food" data-value="中餐">中餐</button>
+              <button data-choice="food" data-value="日料">日料</button>
+              <button data-choice="food" data-value="韩餐">韩餐</button>
+              <button data-choice="food" data-value="轻食">轻食</button>
+              <button data-choice="food" data-value="面食">面食</button>
+              <button data-choice="food" data-value="快餐">快餐</button>
+              <button data-choice="food" data-value="咖啡简餐">咖啡简餐</button>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="choice-group compact">
+              <p class="group-title">距离</p>
+              <div class="stacked-options">
+                <button class="selected" data-choice="distance" data-value="步行 10 分钟">步行 10 分钟</button>
+                <button data-choice="distance" data-value="步行 5 分钟">步行 5 分钟</button>
+                <button data-choice="distance" data-value="步行 15 分钟">步行 15 分钟</button>
+              </div>
+            </div>
+            <div class="choice-group compact">
+              <p class="group-title">预算</p>
+              <div class="stacked-options">
+                <button data-choice="budget" data-value="低预算">低</button>
+                <button class="selected" data-choice="budget" data-value="中预算">中</button>
+                <button data-choice="budget" data-value="高预算">高</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="choice-group">
+            <p class="group-title">社交倾向</p>
+            <div class="chips">
+              <button data-choice="social" data-value="安静吃饭">安静吃饭</button>
+              <button class="selected" data-choice="social" data-value="轻松聊天">轻松聊天</button>
+              <button data-choice="social" data-value="认识新朋友">认识新朋友</button>
+            </div>
+          </div>
+
+          <button class="primary-action" id="matchButton">开始匹配</button>
+        </section>
+
+        <section class="screen" id="searchScreen" aria-label="搜寻页">
+          <div class="match-summary">
+            <div>
+              <p class="section-label">匹配结果</p>
+              <h2 id="summaryTitle">口味相近，距离合适</h2>
+            </div>
+            <button class="ghost-button" data-nav="homeScreen">重选</button>
+          </div>
+
+          <div class="map-panel">
+            <div class="map-grid" aria-hidden="true"></div>
+            <button class="map-pin selected" style="left: 58%; top: 31%" data-restaurant="0">
+              <span>中</span>
+            </button>
+            <button class="map-pin" style="left: 32%; top: 56%" data-restaurant="1">
+              <span>日</span>
+            </button>
+            <button class="map-pin" style="left: 74%; top: 68%" data-restaurant="2">
+              <span>轻</span>
+            </button>
+            <div class="office-dot">公司</div>
+          </div>
+
+          <article class="restaurant-card" id="restaurantCard"></article>
+
+          <div class="buddy-section">
+            <div class="section-heading">
+              <p class="section-label">可邀约搭子</p>
+              <button class="ghost-button" id="shuffleBuddy">换一批</button>
+            </div>
+            <div id="buddyList" class="buddy-list"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="inviteScreen" aria-label="邀约确认">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">邀约确认</p>
+              <h2>确认今天的午餐约定</h2>
+            </div>
+            <button class="ghost-button" data-nav="searchScreen">返回</button>
+          </div>
+
+          <div class="confirm-card" id="inviteCard"></div>
+
+          <label class="field-label" for="timeSelect">见面时间</label>
+          <select id="timeSelect">
+            <option>12:00</option>
+            <option>12:15</option>
+            <option>12:30</option>
+          </select>
+
+          <label class="field-label" for="placeSelect">见面地点</label>
+          <select id="placeSelect">
+            <option>公司大堂</option>
+            <option>一楼电梯口</option>
+            <option>餐厅门口</option>
+          </select>
+
+          <label class="field-label" for="inviteMessage">邀请语</label>
+          <textarea id="inviteMessage" rows="3">今天也想吃这家，一起拼个午饭吗？</textarea>
+
+          <div class="action-row">
+            <button class="secondary-action" id="rejectInvite">模拟拒绝</button>
+            <button class="primary-action" id="acceptInvite">发送并接受</button>
+          </div>
+        </section>
+
+        <section class="screen" id="chatScreen" aria-label="聊天页">
+          <div class="appointment-card" id="appointmentCard"></div>
+
+          <div class="chat-window" id="chatWindow"></div>
+
+          <div class="quick-actions">
+            <button id="sendCurrentRestaurant">发当前餐厅</button>
+            <button id="sendSavedRestaurant">发收藏餐厅</button>
+            <button id="changeAppointment">改约定</button>
+            <button id="meetButton">确认碰头</button>
+          </div>
+
+          <div class="message-box">
+            <input id="messageInput" type="text" value="我到楼下啦，我们大堂见？" aria-label="聊天输入" />
+            <button id="sendMessage">发送</button>
+          </div>
+        </section>
+
+        <section class="screen" id="profileScreen" aria-label="午餐人设">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">午餐人设</p>
+              <h2>你的长期偏好</h2>
+            </div>
+            <button class="ghost-button" data-nav="chatScreen">聊天</button>
+          </div>
+
+          <div class="profile-grid">
+            <div><span>常吃类型</span><strong id="profileFood">中餐、日料</strong></div>
+            <div><span>常用预算</span><strong>中预算</strong></div>
+            <div><span>社交偏好</span><strong id="profileSocial">轻松聊天</strong></div>
+            <div><span>历史评价</span><strong>准时、好沟通</strong></div>
+          </div>
+
+          <div class="saved-list">
+            <p class="group-title">收藏餐厅</p>
+            <div id="savedRestaurants"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="reviewScreen" aria-label="午餐评价">
+          <div>
+            <p class="section-label">午餐结束</p>
+            <h2>给这次午餐留个反馈</h2>
+          </div>
+
+          <div class="rating-tags" id="ratingTags">
+            <button class="selected">准时</button>
+            <button class="selected">好沟通</button>
+            <button>口味合拍</button>
+            <button>聊天舒服</button>
+          </div>
+
+          <label class="field-label" for="reviewText">简短反馈</label>
+          <textarea id="reviewText" rows="3">这次节奏刚好，下次可以再一起试试附近的新店。</textarea>
+
+          <label class="toggle-line">
+            <input id="rematchToggle" type="checkbox" checked />
+            愿意再次匹配
+          </label>
+          <label class="toggle-line">
+            <input id="contactToggle" type="checkbox" checked />
+            双方同意时交换飞书联系方式
+          </label>
+
+          <button class="primary-action" id="finishReview">完成评价</button>
+          <div class="done-panel" id="donePanel" hidden>
+            <strong>已完成午餐闭环</strong>
+            <p>评价会进入推荐逻辑，用来优化下一次餐厅与搭子匹配。</p>
+          </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="主导航">
+          <button class="active" data-nav="homeScreen">首页</button>
+          <button data-nav="searchScreen">搜寻</button>
+          <button data-nav="chatScreen">聊天</button>
+          <button data-nav="profileScreen">人设</button>
+        </nav>
+      </section>
+
+      <aside class="logic-panel">
+        <p class="section-label">交互状态流转</p>
+        <ol id="flowSteps">
+          <li class="active">未选择状态</li>
+          <li>已选择偏好</li>
+          <li>匹配中</li>
+          <li>待邀约</li>
+          <li>邀约待确认</li>
+          <li>邀约成功</li>
+          <li>待见面</li>
+          <li>午餐进行中</li>
+          <li>待评价</li>
+          <li>已完成</li>
+        </ol>
+        <div class="fallback-box">
+          <strong>兜底逻辑</strong>
+          <p id="fallbackText">若暂无搭子，保留餐厅推荐与收藏入口，并提示稍后提醒。</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
